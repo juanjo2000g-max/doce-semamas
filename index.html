@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>if(/github\.io$/.test(location.hostname)){for(const[r,h]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icon-192.png"]]){const l=document.createElement("link");l.rel=r;l.href=h;document.head.append(l)}}</script>
+<script>if(/github\.io$/.test(location.hostname)){/* En GitHub Pages: limita a dónde puede conectarse la página (no hay encabezados propios) */const c=document.createElement("meta");c.httpEquiv="Content-Security-Policy";c.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.prepend(c);for(const[r,h]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icon-192.png"]]){const l=document.createElement("link");l.rel=r;l.href=h;document.head.append(l)}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1b1513;--mut:#665a56;--line:#ddd3cf;--soft:#f6f0ed;--red:#cf2318;--redt:#b81d13;--yel:#ffd02e;--k:#1b1513;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -32,7 +32,7 @@ input,select,textarea{border-color:var(--mut)}h1:focus{outline:0}
 label{display:block;font-weight:600;font-size:15px}.mut{color:var(--mut)}.sm{font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:end;padding-top:22px}
-.top select{width:auto;font-weight:600;margin-left:8px}.top label{white-space:nowrap}
+.top select{width:auto;font-weight:600;margin-left:8px}@media(max-width:374px){.top{flex-wrap:wrap}}.top label{white-space:nowrap}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0}
 .days button{flex-direction:column;padding:6px 0;background:var(--soft);color:var(--ink);line-height:1.15;min-height:54px}
 .days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -59,7 +59,7 @@ label{display:block;font-weight:600;font-size:15px}.mut{color:var(--mut)}.sm{fon
 #timer{position:fixed;inset:auto 0 62px;background:var(--yel);color:var(--k);z-index:5}
 #timer .w{display:flex;align-items:center;gap:10px;padding-block:7px}#timer b{font:700 32px "Barlow Condensed",sans-serif;flex:1}
 #timer button{background:var(--k);color:#fff}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);z-index:6}
+html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);z-index:6}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:860px;margin:auto}
 nav a{height:60px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px}
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--red)}
@@ -95,8 +95,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
 .ex .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:14px;align-items:center;justify-content:center;margin-right:10px;flex:none}
 .ex>button span:first-child{display:flex;align-items:center}
 .ex>button span:last-child::after{content:"›";font-size:22px;margin-left:8px;line-height:0;vertical-align:-1px}
-.step{font-size:14px;font-weight:600;opacity:.85;margin:0 0 2px}
-.set button{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.set button[aria-pressed=true]{box-shadow:none}
+.step{font-size:14px;font-weight:600;margin:0 0 2px}
+.set button{background:rgba(0,0,0,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.set button[aria-pressed=true]{box-shadow:none}
 @media(max-width:659px){.open .g>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 42%;column-gap:12px;align-items:start}.open .g>div:first-child>*{grid-column:1}.open .g>div:first-child>.fig{grid-column:2;grid-row:1/span 4;align-self:center;max-height:170px}.open .g>div:first-child>.btn{justify-self:start;margin-top:8px;font-size:15px}.open h2{font-size:30px}#done{width:100%}}
 html.noai a[href="#chat"]{display:none!important}html.noai nav div{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style></head><body>
@@ -350,7 +350,7 @@ function vHoy(){
  if(open>=E.length)open=0;
  return `<div class="w"><div class="top"><div><h1>${D.n}</h1><p>${esc(D.t)}${D.x.length?`, ${s.short?'25':D.min?D.min:D.circuit?'35':'60–80'} min`:''}</p></div>
  <label>Semana<select id="week">${Array.from({length:12},(_,i)=>`<option ${i+1==w?'selected':''}>${i+1}</option>`).join('')}</select><span class="mut">de 12</span></label></div>
- <div class="days" role="group" aria-label="Día">${DAYS.map((x,i)=>`<button data-day="${i}" class="${doneD.has(i)?'dn':''}" ${i==wd(today())?'data-today':''} aria-pressed="${i==day}" aria-label="${x.n}${i==wd(today())?', hoy':''}${doneD.has(i)?', hecho':''}">${i==wd(today())?'Hoy':'LMXJVSD'[i]}<i>${doneD.has(i)?'✓ listo':dia(i).ad?'Adapt.':['Torso','Pierna','Parque','Torso','Pierna','Brazos','Libre'][i]}</i></button>`).join('')}</div>
+ <div class="days" role="group" aria-label="Día">${DAYS.map((x,i)=>`<button data-day="${i}" class="${doneD.has(i)?'dn':''}" ${i==wd(today())?'data-today':''} aria-pressed="${i==day}" >${i==wd(today())?'Hoy<span class="vh">, '+x.n.toLowerCase()+'</span>':'<span aria-hidden="true">'+'LMXJVSD'[i]+'</span><span class="vh">'+x.n+'</span>'}<span class="vh">: </span><i>${doneD.has(i)?'<span aria-hidden="true">✓ </span>listo':dia(i).ad?'Adapt.':['Torso','Pierna','Parque','Torso','Pierna','Brazos','Libre'][i]}</i></button>`).join('')}</div>
  <div class="phase"><h2 class="h3">${D.x.length?p.t:'Recuperar'}</h2><p>${D.circuit?'Haz los ejercicios seguidos, descansa 90 segundos y repite. Va a ritmo fuerte, pero con buena técnica.':D.ad?`Plan adaptado. Termina cada serie con ${res()} ${res()>1?'repeticiones':'repetición'} en reserva.`:D.x.length?p.d:'Hoy no entrenes fuerte: tu cuerpo necesita recuperarse para crecer.'}</p>
  <div class="opts">${D.x.length?`<button class="q" id="short">${s.short?'Volver a la rutina completa':'Poco tiempo: 25 min'}</button>`:''}${D.ad?'<button class="q" id="unplan">Volver al plan normal</button>':'<a class="btn q" href="#chat">No tengo gym: adaptar</a>'}</div>
  ${D.x.length?`<details class="pre"><summary>Calentamiento y seguridad</summary><p class="sm mut">Antes: 5 minutos de ${D.ad?'caminata rápida o saltos suaves':'bicicleta o caminata rápida'}${D.circuit||D.ad?'.':' y dos series suaves del primer ejercicio, con la mitad del peso.'} Si te duele una articulación, cambia el ejercicio. Si tienes dolor de pecho, mareo o falta de aire fuera de lo normal, para y busca atención médica.</p></details>`:''}</div></div>
@@ -365,7 +365,7 @@ function vOpen(e,i,s){
  <div><p><b>${n} ${dia(s.d).circuit?'vueltas':'series'} de ${e.r[0]} a ${e.r[1]} ${un.toLowerCase()}</b>${e.d?`, descansa ${e.d} s`:''}${ph.hard&&e.f&&!s.short?'. <b>Última serie al límite</b>':''}</p>
  <div class="hint">${hint(e,s)}</div>
  <div class="set hd ${kg?'':'one'}"><span></span>${kg?`<span>${e.bw?'Kg extra':'Kg'}</span>`:''}<span>${un}</span><span></span></div>
- ${Array.from({length:n},(_,j)=>{const x=a[j]||{},y=pv[j]||pv[pv.length-1]||{};return `<div class="set ${kg?'':'one'}"><b class="num">${j+1}</b>${kg?`<input id="k${j}" inputmode="decimal" autocomplete="off" aria-label="Kilos, serie ${j+1}" value="${esc(x.kg)}" placeholder="${esc(y.kg??(e.bw?0:'kg'))}">`:''}<input id="r${j}" inputmode="numeric" autocomplete="off" aria-label="${un}, serie ${j+1}" value="${esc(x.r)}" placeholder="${esc(y.r??e.r[0]+'–'+e.r[1])}"><button data-ok="${j}" aria-pressed="${!!x.ok}" aria-label="Serie ${j+1} hecha">${x.ok?'Hecha':'Listo'}</button></div>`}).join('')}
+ ${Array.from({length:n},(_,j)=>{const x=a[j]||{},y=pv[j]||pv[pv.length-1]||{};return `<div class="set ${kg?'':'one'}"><b class="num">${j+1}</b>${kg?`<input id="k${j}" inputmode="decimal" autocomplete="off" aria-label="Kilos, serie ${j+1}" value="${esc(x.kg)}" placeholder="${esc(y.kg??(e.bw?0:'kg'))}">`:''}<input id="r${j}" inputmode="numeric" autocomplete="off" aria-label="${un}, serie ${j+1}" value="${esc(x.r)}" placeholder="${esc(y.r??e.r[0]+'–'+e.r[1])}"><button data-ok="${j}" aria-pressed="${!!x.ok}" aria-label="${x.ok?'Hecha':'Listo'}, serie ${j+1}">${x.ok?'Hecha':'Listo'}</button></div>`}).join('')}
  <ol>${e.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol><p><b>Cuidado:</b> ${esc(e.err)}</p><p><b>Si está ocupado o no te sale:</b> ${e.alt}</p></div></div></div>`;
 }
 function setVal(j,ok){
