@@ -3,6 +3,12 @@
 <title>Doce semanas fuerte</title>
 <meta name="claude:search" content="Plan de gimnasio de 12 semanas para ganar músculo, en español. Muestra el entrenamiento del día con una figura animada por ejercicio, registro de kilos y repeticiones, cronómetro de descanso, menú diario con calorías y proteína, lista de mercado para tachar, seguimiento de peso y medidas, un chat con Claude que adapta el entrenamiento y la comida a lo que haya en casa, en un parque o de viaje, planes para no fallar y los estudios que lo respaldan. Bloques rojos, letra condensada. También: rutina, diario de entrenamiento, workout tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan de gimnasio de 12 semanas para ganar músculo: entrenamiento del día, comida, mercado y progreso.">
+<meta name="theme-color" content="#cf2318">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>if(/github\.io$/.test(location.hostname)){for(const[r,h]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icon-192.png"]]){const l=document.createElement("link");l.rel=r;l.href=h;document.head.append(l)}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1b1513;--mut:#665a56;--line:#ddd3cf;--soft:#f6f0ed;--red:#cf2318;--redt:#b81d13;--yel:#ffd02e;--k:#1b1513;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -20,7 +26,9 @@ button.q,.btn.q{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5p
 button:disabled{opacity:.65;cursor:default}
 button.y{background:var(--yel);color:var(--k)}
 input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.open :focus-visible,.redb :focus-visible,.prop :focus-visible,.redb:focus-visible{outline-color:#fff}
+label.btn:focus-within{outline:3px solid var(--ink);outline-offset:2px}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}h2.h3{font-size:23px}
+input,select,textarea{border-color:var(--mut)}h1:focus{outline:0}
 label{display:block;font-weight:600;font-size:15px}.mut{color:var(--mut)}.sm{font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:end;padding-top:22px}
@@ -283,7 +291,8 @@ const KEY='doce-semanas-v1';let docs={},dirty={},col=null,ready=false,busy={},la
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');docs=o.docs||{};dirty=o.dirty||{}}catch{}
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({docs,dirty}))}catch{}};
 let pt;
-function save(id,d){if(d===null)delete docs[id];else docs[id]=d;dirty[id]=Date.now()+Math.random();local();clearTimeout(pt);pt=setTimeout(push,700);status()}
+let asked=false;
+function save(id,d){if(!asked&&/github\.io$/.test(location.hostname)){asked=true;navigator.storage?.persist?.().catch(()=>{})}if(d===null)delete docs[id];else docs[id]=d;dirty[id]=Date.now()+Math.random();local();clearTimeout(pt);pt=setTimeout(push,700);status()}
 async function push(){
  if(!col||!ready)return;
  for(const id of Object.keys(dirty)){if(busy[id])continue;const at=dirty[id];busy[id]=1;
@@ -342,7 +351,7 @@ function vHoy(){
  return `<div class="w"><div class="top"><div><h1>${D.n}</h1><p>${esc(D.t)}${D.x.length?`, ${s.short?'25':D.min?D.min:D.circuit?'35':'60–80'} min`:''}</p></div>
  <label>Semana<select id="week">${Array.from({length:12},(_,i)=>`<option ${i+1==w?'selected':''}>${i+1}</option>`).join('')}</select><span class="mut">de 12</span></label></div>
  <div class="days" role="group" aria-label="Día">${DAYS.map((x,i)=>`<button data-day="${i}" class="${doneD.has(i)?'dn':''}" ${i==wd(today())?'data-today':''} aria-pressed="${i==day}" aria-label="${x.n}${i==wd(today())?', hoy':''}${doneD.has(i)?', hecho':''}">${i==wd(today())?'Hoy':'LMXJVSD'[i]}<i>${doneD.has(i)?'✓ listo':dia(i).ad?'Adapt.':['Torso','Pierna','Parque','Torso','Pierna','Brazos','Libre'][i]}</i></button>`).join('')}</div>
- <div class="phase"><h3>${D.x.length?p.t:'Recuperar'}</h3><p>${D.circuit?'Haz los ejercicios seguidos, descansa 90 segundos y repite. Va a ritmo fuerte, pero con buena técnica.':D.ad?`Plan adaptado. Termina cada serie con ${res()} ${res()>1?'repeticiones':'repetición'} en reserva.`:D.x.length?p.d:'Hoy no entrenes fuerte: tu cuerpo necesita recuperarse para crecer.'}</p>
+ <div class="phase"><h2 class="h3">${D.x.length?p.t:'Recuperar'}</h2><p>${D.circuit?'Haz los ejercicios seguidos, descansa 90 segundos y repite. Va a ritmo fuerte, pero con buena técnica.':D.ad?`Plan adaptado. Termina cada serie con ${res()} ${res()>1?'repeticiones':'repetición'} en reserva.`:D.x.length?p.d:'Hoy no entrenes fuerte: tu cuerpo necesita recuperarse para crecer.'}</p>
  <div class="opts">${D.x.length?`<button class="q" id="short">${s.short?'Volver a la rutina completa':'Poco tiempo: 25 min'}</button>`:''}${D.ad?'<button class="q" id="unplan">Volver al plan normal</button>':'<a class="btn q" href="#chat">No tengo gym: adaptar</a>'}</div>
  ${D.x.length?`<details class="pre"><summary>Calentamiento y seguridad</summary><p class="sm mut">Antes: 5 minutos de ${D.ad?'caminata rápida o saltos suaves':'bicicleta o caminata rápida'}${D.circuit||D.ad?'.':' y dos series suaves del primer ejercicio, con la mitad del peso.'} Si te duele una articulación, cambia el ejercicio. Si tienes dolor de pecho, mareo o falta de aire fuera de lo normal, para y busca atención médica.</p></details>`:''}</div></div>
  ${D.x.length?E.map((e,i)=>i==open?vOpen(e,i,s):`<div class="w"><div class="ex ${okn(s,e)>=nset(e,s)?'ok':''}"><button data-open="${i}"><span><b class="n">${i+1}</b>${esc(e.n)}</span><span>${okn(s,e)>=nset(e,s)?'✓ hecho':okn(s,e)+' de '+nset(e,s)}</span></button></div></div>`).join('')+`<div class="w"><div class="row" style="padding-top:20px">${s.done?`<b>Sesión terminada: ${sum(s)}</b><button class="q" id="undo">Reabrir</button>`:'<button class="y" id="done">Terminar sesión</button>'}</div></div>`
@@ -418,7 +427,7 @@ function vMercado(){
  <section class="b w">${L.chat?'<p>Esta lista la armó el chat con lo que le contaste.</p>':'<p>Sale de tu menú de los próximos días. Las cantidades son en crudo. Si ya tienes algo en casa, quítalo.</p>'}
  ${L.skip?`<p><b>${L.skip} ${L.skip>1?'días tienen':'día tiene'} menú del chat y no ${L.skip>1?'entran':'entra'} en esta cuenta.</b> Pide la lista de esos días en el chat.</p>`:''}
  <div class="chips" role="group" aria-label="Para cuántos días" style="margin:12px 0">${[3,5,7].map(d=>`<button data-days="${d}" aria-pressed="${!L.chat&&L.d==d}">${d} días</button>`).join('')}<a class="btn q" href="#chat">Pedirla al chat</a></div>
- ${S.map(c=>`<h3 style="margin:22px 0 8px">${esc(c)}</h3>${L.x.map((x,i)=>x.s!==c?'':`<div class="buy"><button class="tk" data-tk="${i}" aria-pressed="${!!x.ok}"><i></i><span>${esc(x.n)}</span><span>${esc(x.c)}</span></button><button class="x" data-rm="${i}" aria-label="Quitar ${esc(x.n)}">Quitar</button></div>`).join('')}`).join('')}
+ ${S.map(c=>`<h2 class="h3" style="margin:22px 0 8px">${esc(c)}</h2>${L.x.map((x,i)=>x.s!==c?'':`<div class="buy"><button class="tk" data-tk="${i}" aria-pressed="${!!x.ok}"><i></i><span>${esc(x.n)}</span><span>${esc(x.c)}</span></button><button class="x" data-rm="${i}" aria-label="Quitar ${esc(x.n)}">Quitar</button></div>`).join('')}`).join('')}
  <label style="margin-top:22px">Agregar algo más<div class="row" style="flex-wrap:nowrap"><input id="addp" autocomplete="off" placeholder="Ej.: café, sal, papel"><button id="addb">Agregar</button></div></label>
  <div class="row" style="margin-top:16px"><button class="q" id="copyshop">Copiar lista</button><button class="q" id="newshop">Hacer una lista nueva</button></div></section>`;
 }
@@ -445,7 +454,8 @@ function vProgreso(){
  <p><b>${adv}</b></p><p>Meta actual: ${kcal().toLocaleString('es-CO')} kcal al día.</p>${r!==null&&(r<lo||r>hi)?`<button id="adj" data-n="${r<lo?200:-200}">${r<lo?'Subir':'Bajar'} mi meta 200 kcal</button>`:''}</section></div>
  <section class="b w"><h2>Fuerza</h2>${ks.length?ks.map(k=>{const a=B[k],z=top(a),f=top(a.filter(q=>q.date==a[0].date)),g=(z.v/f.v-1)*100;return `<div class="li"><span>${ALL[k].n}</span><b>${f1(z.kg)} kg × ${z.r}${g>.5?`, +${Math.round(g)} %`:''}</b></div>`}).join('')+'<p class="sm mut">Tu mejor serie y cuánto mejoró desde la primera sesión, estimado con peso y repeticiones.</p>':'<p>Tus mejores series aparecerán aquí después del primer entrenamiento.</p>'}</section>
  ${b.length?`<section class="b w"><h2>Registros</h2>${b.slice(-12).reverse().map(x=>`<div class="li"><span>${short(x.date)}</span><span>${F4.filter(f=>x[f[0]]).map(f=>f[1].split(' ')[0]+' '+f1(x[f[0]])).join(', ')}</span><button class="q" data-del="${esc(x.id)}">Borrar</button></div>`).join('')}</section>`:''}
- <div class="soft"><section class="b w"><h2>Fotos</h2><p>Frente, lado y espalda el primer día y cada 4 semanas, con la misma luz y a la misma hora. Guárdalas en tu celular; esta página no las sube.</p><button id="copylog" class="q">Copiar mi registro</button><p class="sm mut">Pégalo en un chat con Claude para ajustar el plan.</p></section></div>`;
+ <div class="soft"><section class="b w"><h2>Fotos</h2><p>Frente, lado y espalda el primer día y cada 4 semanas, con la misma luz y a la misma hora. Guárdalas en tu celular; esta página no las sube.</p><button id="copylog" class="q">Copiar mi registro</button><p class="sm mut">Pégalo en un chat con Claude para ajustar el plan.</p></section></div>
+ <section class="b w"><h2>Respaldo</h2><p>Descarga una copia de tus datos y guárdala en tu celular o en tu correo. Si cambias de celular o el navegador borra la página, la restauras aquí.</p><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button id="backup">Descargar respaldo</button><button id="copyback" class="q">Copiar respaldo</button><label class="btn q">Restaurar respaldo<input type="file" id="restore" accept=".json,application/json" class="vh"></label></div>${pend?`<p style="margin-top:10px"><b>El respaldo trae ${Object.keys(pend).length} registros.</b> Los que ya tienes con la misma fecha se reemplazan; lo demás queda igual.</p><button id="dorestore">Restaurar ${Object.keys(pend).length} registros</button> <button id="norestore" class="q">Cancelar</button>`:''}${bmsg?`<p role="status" style="margin-top:8px">${esc(bmsg)}</p>`:''}</section>`;
 }
 function chart(){
  const v=$('#chart');if(!v)return;const b=bodies().filter(x=>x.kg);if(!b.length)return;
@@ -466,7 +476,7 @@ function vGanas(){
  <section class="b w"><h2>Tus planes</h2><p>Escríbelos con tus palabras. Decidir antes es más fácil que decidir cansado.</p>${PL.map(p=>`<label style="margin-top:14px">${p[1]}<textarea id="p-${p[0]}" data-plan="${p[0]}" rows="2" placeholder="${p[2]}">${esc(pl[p[0]])}</textarea></label>`).join('')}</section>
  <div class="soft"><section class="b w two"><div><h2>Cuando no quieras ir</h2><ul><li><b>Empieza con 10 minutos.</b> Si después quieres irte, te vas.</li><li><b>No faltes dos veces seguidas.</b> Una falta no daña el hábito; repetirlas sí.</li><li><b>Deja la maleta lista</b> la noche anterior, a la vista.</li><li><b>Usa una lista de música</b> solo para entrenar.</li></ul></div><div><h2>Para no aburrirte</h2><ul><li><b>Compite contigo:</b> una repetición más que la vez pasada ya es ganar.</li><li><b>Cambia lo que odies</b> por la alternativa del ejercicio.</li><li><b>Cuéntale tu meta a alguien</b> y mándale tu avance cada domingo.</li><li><b>Mira la fuerza antes que el espejo.</b> Los kilos suben primero; el cuerpo se nota más tarde.</li></ul></div></section></div><section class="b w"><h2>Por qué este plan</h2><p>21 estudios sobre músculo, comida y constancia, y cómo se usan aquí.</p><a class="btn q" href="#estudios">Ver los estudios</a></section>`;
 }
-const vEst=()=>`<section class="b w"><h1>En qué se basa el plan</h1><p>Los estudios dan rangos; la rutina y el menú son una propuesta de Claude hecha con ellos. Se revisaron por sus resúmenes y fichas, no completos.</p>${ST.map(s=>`<div class="st"><h3>${s[0]}</h3><div>${s[1]}<p><b>En tu plan:</b> ${s[2]}</p><a target="_blank" rel="noopener" href="${s[4]}">${s[3]}</a></div></div>`).join('')}</section>`;
+const vEst=()=>`<section class="b w"><h1>En qué se basa el plan</h1><p>Los estudios dan rangos; la rutina y el menú son una propuesta de Claude hecha con ellos. Se revisaron por sus resúmenes y fichas, no completos.</p>${ST.map(s=>`<div class="st"><h2 class="h3">${s[0]}</h2><div>${s[1]}<p><b>En tu plan:</b> ${s[2]}</p><a target="_blank" rel="noopener" href="${s[4]}">${s[3]}</a></div></div>`).join('')}</section>`;
 
 /* Planes adaptados: p-fecha (entreno) y f-fecha (comida), creados desde el chat */
 const mk=x=>{const b=ALL[x.id]||{n:x.n,g:null,w:'',how:[],err:'Haz el movimiento lento y con control.',yt:x.n+' ejercicio tecnica',i:2};
@@ -588,10 +598,18 @@ function usePlan(k,i){
 /* Comida del día: menú normal o adaptado */
 function foods(d){const f=docs['f-'+d];if(f)return {x:f.x,ate:f.ate||{},ad:1};const m=docs['m-'+d]||{};return {x:MEALS.map((x,i)=>{const o=x[1][m.sel?.[i]??wd(d)%x[1].length]||x[1][0];return [x[0],...o]}),ate:m.ate||{}}}
 
+/* Respaldo: descarga y restaura los datos guardados en este dispositivo */
+let pend=null,bmsg='';
+const OKID=/^((s|c|m|f|p|u)-[\w-]+|perfil|mercado|chat)$/;
+const backupText=()=>JSON.stringify({app:'doce-semanas',v:1,fecha:today(),docs},null,1);
+function readBackup(t){let o;try{o=JSON.parse(t)}catch{return null}const d=o&&o.app=='doce-semanas'&&o.docs&&typeof o.docs=='object'?o.docs:null;if(!d)return null;const r={};for(const k in d)if(OKID.test(k)&&d[k]&&typeof d[k]=='object')r[k]=d[k];return Object.keys(r).length?r:null}
+async function download(){const name='doce-semanas-respaldo-'+today()+'.json';const dl=window.claude?.use?await claude.use('downloads').catch(()=>null):null;if(dl){await dl.save({filename:name,data:backupText()});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const V={hoy:vHoy,comida:vComida,chat:vChat,mercado:vMercado,progreso:vProgreso,ganas:vGanas,estudios:vEst};
 const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'hoy';
+/* Para no perder el foco del teclado cuando la vista se redibuja */
+const keyOf=e=>{if(e.id)return '#'+CSS.escape(e.id);for(const a of e.attributes)if(a.name.startsWith('data-'))return '['+a.name+'="'+CSS.escape(a.value)+'"]';return null};
 function render(){
- redraw=false;const n=view();$('#v').innerHTML=V[n]();$$('nav a').forEach(a=>a.hash=='#'+(n=='estudios'?'ganas':n=='mercado'?'comida':n)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ redraw=false;const n=view(),ae=document.activeElement,key=ae&&$('#v').contains(ae)?keyOf(ae):null;$('#v').innerHTML=V[n]();if(key){const e=$(key,$('#v'));if(e)e.focus({preventScroll:true})}$$('nav a').forEach(a=>a.hash=='#'+(n=='estudios'?'ganas':n=='mercado'?'comida':n)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  ro.disconnect();const c=$('#chart');if(c)ro.observe(c);
  cancelAnimationFrame(anim);const f=$('#fig');if(!f)return;const id=exs(cur(day))[open].g;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){drawFig(f,id,1);return}
@@ -605,7 +623,7 @@ const later=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(redraw&&!typing()&&!down
 const refresh=()=>{redraw=true;later()};
 addEventListener('pointerdown',()=>{down=true},true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{down=false;later()},true);
 document.addEventListener('focusout',later);
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{render();scrollTo(0,0);const h=$('#v h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});document.title=h.textContent.trim()+' · Doce semanas fuerte'}});
 const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>b.textContent='Copiado',()=>b.textContent='No se pudo copiar');
 const toOpen=()=>$('.open')?.scrollIntoView({block:'start'});
 $('#v').addEventListener('input',ev=>{const t=ev.target;
@@ -615,6 +633,7 @@ $('#v').addEventListener('input',ev=>{const t=ev.target;
  if(t.dataset.plan)setProf({plan:{...prof().plan,[t.dataset.plan]:t.value}});
 });
 $('#v').addEventListener('change',ev=>{const t=ev.target;
+ if(t.id=='restore'&&t.files?.[0]){t.files[0].text().then(x=>{pend=readBackup(x);bmsg=pend?'':'Ese archivo no es un respaldo de Doce semanas.';render()})}
  if(t.id=='week'){setProf({start:add(mon(today()),-7*(t.value-1))});render()}
  if(t.dataset.meal){const id='m-'+today(),m=docs[id]||{};save(id,{...m,sel:{...defSel(),...m.sel,[t.dataset.meal]:+t.value}});render()}
 });
@@ -649,10 +668,15 @@ $('#v').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)
  else if(d.days){const o=shop(),L=calc(+d.days);L.x.forEach(x=>{if(o.x.some(y=>y.n===x.n&&y.ok))x.ok=true});L.x.push(...o.x.filter(x=>x.me));save('mercado',L);render()}
  else if(b.id=='addb')addProd();
  else if(b.id=='newshop'){if(b.textContent!='¿Borrar esta y empezar?'){b.textContent='¿Borrar esta y empezar?';return}save('mercado',calc(7));render();scrollTo(0,0)}
+ else if(b.id=='backup'){download().then(()=>{bmsg='Respaldo guardado. Si no lo ves en tus descargas, usa Copiar respaldo.'},e=>{bmsg=e?.code=='declined'?'No se guardó el respaldo.':'No se pudo descargar aquí. Usa Copiar respaldo.'}).then(render)}
+ else if(b.id=='copyback')copy(backupText(),b);
+ else if(b.id=='norestore'){pend=null;bmsg='';render()}
+ else if(b.id=='dorestore'&&pend){const n=Object.keys(pend).length;for(const k in pend)save(k,pend[k]);pend=null;bmsg='Listo: se restauraron '+n+' registros.';render()}
  else if(b.id=='copylog')copy('Mi registro. Meta: '+kcal()+' kcal. Semana '+wk()+'\n'+bodies().map(x=>x.date+': '+F4.filter(f=>x[f[0]]).map(f=>f[0]+' '+x[f[0]]).join(', ')).join('\n')+'\n'+sess().map(s=>s.date+' '+(docs['p-'+s.date]?.t||DAYS[s.d].t)+': '+Object.entries(s.sets).map(([k,a])=>exName(k)+' '+a.filter(x=>x&&x.ok).map(x=>(x.kg?x.kg+'×':'')+x.r).join(' / ')).join('; ')).join('\n'),b);
 });
 let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!=seen){seen=today();day=wd(seen);open=0;refresh()}});
 render();connect();
+if(/github\.io$/.test(location.hostname)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{try{ask=window.claude?.use?await claude.use('sample'):null}catch{}askState=ask?'on':'off';if(view()=='chat')refresh()})();
 }
 </script></body></html>
